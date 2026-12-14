@@ -1,0 +1,171 @@
+.cloze-overlay {
+    position: fixed; inset: 0; z-index: 999; cursor: crosshair;
+}
+.cloze-selection-box {
+    position: fixed; border: 1px solid var(--interactive-accent);
+    background: color-mix(in srgb,var(--interactive-accent) 12%,transparent);
+    pointer-events: none; z-index: 1000;
+}
+.cloze-blur-area {
+    position: fixed; z-index: 1001; pointer-events: auto;
+    border: 1px solid var(--background-modifier-border); border-radius: 10px;
+    overflow: hidden;
+}
+.cloze-blur-area[data-style=blur] { backdrop-filter: blur(var(--cs-blur,8px)); }
+.cloze-blur-area[data-style=solid] { background: var(--text-muted); }
+.cloze-blur-area[data-style=line] { background: var(--background-primary); border-bottom-color: var(--text-muted); }
+.cloze-blur-area:hover { background: transparent; backdrop-filter: none; }
+.cloze-exit-button, .cloze-hint {
+    position: fixed; z-index: 1002; right: 20px; padding: 8px 12px; border-radius: 10px;
+    border: 1px solid var(--background-modifier-border); box-shadow: var(--shadow-s);
+}
+.cloze-exit-button { top: 60px; background: var(--interactive-accent); color: var(--text-on-accent); }
+.cloze-hint {
+    top: 100px; background: var(--background-primary); color: var(--text-muted);
+    font-size: 13px; max-width: min(400px,80vw);
+}
+.cs-mask { cursor: pointer; border-radius: 3px; box-decoration-break: clone; }
+.cs-mask[data-cs-revealed=false][data-cs-style=solid] {
+    background: var(--text-muted); color: transparent !important;
+}
+.cs-mask[data-cs-revealed=false][data-cs-style=line] {
+    color: transparent !important; box-shadow: inset 0 -2px var(--text-muted); background: var(--background-primary);
+}
+.cs-mask[data-cs-revealed=false][data-cs-style=solid] *,
+.cs-mask[data-cs-revealed=false][data-cs-style=line] * { color: transparent !important; }
+.cs-mask[data-cs-revealed=false][data-cs-style=blur] {
+    filter: blur(var(--cs-blur,8px)); background: var(--background-secondary);
+}
+.cs-mask[data-cs-revealed=true] { animation: cs-reveal 180ms ease-out; background: var(--background-secondary); }
+@keyframes cs-reveal { from { opacity: .65; transform: perspective(500px) rotateX(-20deg); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .cs-mask[data-cs-revealed=true] { animation: none; } }
+.cs-panel, .cs-list, .cs-card { display: grid; gap: 8px; min-width: 0; overflow-wrap: anywhere; }
+.cs-panel { padding: 4px; font-size: 13px; }
+.cs-head, .cs-actions { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; min-width: 0; }
+.cs-head { justify-content: space-between; }
+.cs-head h4 { margin: 0; font-size: 15px; font-weight: 600; }
+.cs-panel p { margin: 0; }
+.cs-card {
+    padding: 8px; border: 1px solid var(--background-modifier-border); border-radius: 10px;
+    background: var(--background-primary); box-shadow: var(--shadow-s);
+}
+.cs-panel button { white-space: normal; max-width: 100%; min-width: 0; height: auto; min-height: var(--input-height); }
+.cs-panel [aria-pressed=true] { background: var(--interactive-accent); color: var(--text-on-accent); }
+.cs-actions button i {
+    display: inline-block; width: 6px; height: 6px; margin-inline-end: 4px;
+    background: var(--text-error); border-radius: 50%; vertical-align: middle;
+}
+.cs-meta { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.cs-warning { color: var(--text-error); }
+.cs-answer { white-space: pre-wrap; animation: cs-reveal 180ms ease-out; }
+.cs-panel :focus-visible, .cs-mask:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 2px; }
+
+/* Study plugins · Apple-inspired surfaces and controls */
+.cs-panel, .sl-settings-cloze-space {
+  --sl-font: system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  --sl-canvas: color-mix(in srgb, var(--background-secondary) 84%, var(--background-primary));
+  --sl-panel: var(--background-primary);
+  --sl-inset: color-mix(in srgb, var(--text-normal) 6%, var(--background-primary));
+  --sl-line: color-mix(in srgb, var(--text-normal) 12%, var(--background-primary));
+  --sl-muted: var(--text-muted);
+  --sl-accent: var(--interactive-accent);
+  --sl-tint: color-mix(in srgb, var(--sl-accent) 12%, var(--sl-panel));
+  --sl-material: color-mix(in srgb, var(--sl-panel) 88%, transparent);
+  --sl-shadow: 0 1px 2px color-mix(in srgb, var(--text-normal) 5%, transparent),
+               0 8px 24px -14px color-mix(in srgb, var(--text-normal) 18%, transparent);
+  --sl-radius: 16px;
+  --sl-control: 10px;
+  --sl-ease: cubic-bezier(.2, .75, .25, 1);
+  font-family: var(--sl-font);
+  font-optical-sizing: auto;
+}
+.cs-panel {
+  background-color: var(--sl-canvas);
+  color: var(--text-normal);
+  line-height: 1.5;
+  min-inline-size: 0;
+}
+.cs-panel :is(.cs-head) {
+  position: relative;
+  min-inline-size: 0;
+}
+.cs-panel :is(.cs-head>h4) {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: var(--text-normal);
+}
+.cs-panel :is(.cs-card) {
+  min-inline-size: 0;
+  border: 1px solid var(--sl-line);
+  border-radius: var(--sl-radius);
+  background-color: var(--sl-panel);
+  box-shadow: var(--sl-shadow);
+}
+.cs-panel :is(.cs-actions>button) {
+  border-radius: var(--sl-control);
+  transition: background-color 140ms var(--sl-ease), color 140ms var(--sl-ease), scale 140ms var(--sl-ease);
+}
+.cs-panel :is(.cs-actions>button):active:not(:disabled, [aria-disabled=true]) {
+  scale: .98;
+}
+.cs-panel :is(button, input, select, textarea, a):focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 2px;
+}
+
+.cs-panel { padding: 8px; gap: 12px; }
+.cs-panel .cs-head { padding: 10px 12px; border: 1px solid var(--sl-line); border-radius: var(--sl-radius); background: var(--sl-panel); }
+.cs-panel .cs-card { padding: 12px; }
+.cs-panel .cs-actions { gap: 8px; }
+.cloze-exit-button, .cloze-hint {
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-family: system-ui, sans-serif;
+}
+.cloze-hint { background: var(--background-primary); }
+.cloze-exit-button:focus-visible { outline: 2px solid var(--interactive-accent); outline-offset: 3px; }
+.cloze-selection-box { border-radius: 4px; }
+.cs-mask[data-cs-revealed=true], .cs-answer { animation-name: sl-cloze-reveal; }
+@keyframes sl-cloze-reveal { from { opacity: .72; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .cs-mask[data-cs-revealed=true], .cs-answer { animation: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-panel :is(.cs-actions>button) { transition: none; scale: none; }
+}
+.sl-settings-cloze-space {
+  color: var(--text-normal);
+  line-height: 1.5;
+}
+.sl-settings-cloze-space > :is(h2, div > h2) {
+  font-size: 1.4em;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: -.025em;
+  color: var(--text-normal);
+}
+.sl-settings-cloze-space > .setting-item {
+  padding: 12px;
+  border: 1px solid var(--sl-line);
+  border-radius: 13px;
+  background-color: var(--sl-panel);
+  margin-block: 6px;
+}
+.sl-settings-cloze-space .setting-item-name {
+  font-weight: 650;
+}
+.sl-settings-cloze-space .setting-item-description {
+  line-height: 1.5;
+}
+.sl-settings-cloze-space .setting-item :is(input:not([type=range], [type=checkbox]), textarea, select) {
+  border: 1px solid var(--sl-line);
+  border-radius: var(--sl-control);
+  background-color: var(--sl-inset);
+  color: var(--text-normal);
+  box-shadow: none;
+}
+.sl-settings-cloze-space :is(button, input, select, textarea):focus-visible {
+  outline: 2px solid var(--sl-accent);
+  outline-offset: 2px;
+}

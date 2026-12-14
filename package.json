@@ -1,0 +1,19 @@
+{
+  "name": "cloze-space",
+  "version": "1.0.0",
+  "description": "Obsidian 填空模式插件",
+  "main": "main.js",
+  "scripts": {
+    "dev": "echo 'Development mode - reload Obsidian to see changes'",
+    "build": "echo 'No build step required for JavaScript plugin'"
+  },
+  "keywords": [
+    "obsidian",
+    "plugin",
+    "cloze",
+    "study"
+  ],
+  "author": "",
+  "license": "MIT"
+}
+

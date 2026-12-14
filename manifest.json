@@ -1,0 +1,10 @@
+{
+  "id": "cloze-space",
+  "name": "全局填空模式",
+  "version": "1.2.0",
+  "minAppVersion": "1.5.0",
+  "description": "桌面专用。Markdown 文本锚定遮罩、选中文字创建挖空，逐题记录主动回忆。",
+  "author": "Mark-皓天科技",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}
